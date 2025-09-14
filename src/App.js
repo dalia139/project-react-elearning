@@ -3,6 +3,9 @@ import React from "react";
 import { CssBaseline } from "@mui/material";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
 
 import Register from "./pages/auth/Register";
 import Login from "./pages/auth/Login";
@@ -19,33 +22,32 @@ export default function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <BrowserRouter>
+    <BrowserRouter>
+  <Routes>
+    {/* default start on Register */}
+    <Route path="/" element={<Register />} />
+    <Route path="/register" element={<Register />} />
+    <Route path="/login" element={<Login />} />
 
-      <CourseDetails></CourseDetails>
-        <Routes>
-          {/* default start on Register */}
-          <Route path="/" element={<Register />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/login" element={<Login />} />
-
-          <Route
-            path="/home"
-            element={
-              <ProtectedRoute>
-                <Home />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin"
-            element={
-              <AdminRoute>
-                <AdminHome />
-              </AdminRoute>
-            }
-          />
-        </Routes>
-      </BrowserRouter>
+    <Route
+      path="/home"
+      element={
+        <ProtectedRoute>
+          <Home />
+        </ProtectedRoute>
+      }
+    />
+    <Route
+      path="/admin"
+      element={
+        <AdminRoute>
+          <AdminHome />
+        </AdminRoute>
+      }
+    />
+    <Route path="/course/:id" element={<CourseDetails />} />
+  </Routes>
+</BrowserRouter>
     </ThemeProvider>
   );
 }

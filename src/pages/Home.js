@@ -4,6 +4,13 @@ import { Box, Typography, Button, Stack } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { auth } from "../services/firebase";
+import Navbar from "../Components/Navbar";
+import Hero from "../Components/Hero";
+import CoursesSection from "../Components/CoursesSection";
+import FeaturesSection from "../Components/FeaturesSection";
+import  VideoSection from "../Components/VideoTraining";
+import TestimonialSection from "../Components/TestimonialSection";
+import Footer from "../Components/Footer";
 
 export default function Home() {
   const nav = useNavigate();
@@ -27,7 +34,8 @@ export default function Home() {
   };
 
   return (
-    <Box sx={{ p: 3 }}>
+    <>
+    {/* <Box sx={{ p: 3 }}>
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
         <Typography variant="h5" fontWeight={700}>
           Welcome, {username}
@@ -37,9 +45,17 @@ export default function Home() {
         </Button>
       </Stack>
 
-      <Typography sx={{ opacity: 0.9 }}>
-        This is your user home page.
-      </Typography>
-    </Box>
+
+    </Box> */}
+    <Navbar />
+    <Hero/>
+    <FeaturesSection/>
+    <CoursesSection/>
+    < VideoSection/>
+    <TestimonialSection/>
+    <Footer/>
+    </>
+    
+  
   );
 }
