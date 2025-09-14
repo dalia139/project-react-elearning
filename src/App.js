@@ -11,6 +11,7 @@ import AdminHome from "./pages/admin/Home";
 
 import ProtectedRoute from "./Components/ProtectedRoute";
 import AdminRoute from "./Components/AdminRoute";
+import CourseDetails from "./pages/CourseDetails";
 
 const theme = createTheme({ palette: { mode: "light" } });
 
@@ -19,6 +20,8 @@ export default function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <BrowserRouter>
+
+      <CourseDetails></CourseDetails>
         <Routes>
           {/* default start on Register */}
           <Route path="/" element={<Register />} />
