@@ -12,6 +12,7 @@ import {
   ListItemText,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
+import { Link } from "react-router-dom"; 
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -21,12 +22,16 @@ const Navbar = () => {
     setOpen(state);
   };
 
-  const links = ["Homepage", "Features", "Courses", "Teachers"];
+  const links = [
+    { name: "Homepage", path: "/" },
+    { name: "Features", path: "/features" },
+    { name: "Courses", path: "/courses" },
+    { name: "Teachers", path: "/teachers" },
+  ];
 
-  // detect scroll
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50); // لو نزلت تحت 50px
+      setScrolled(window.scrollY > 50); 
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -44,7 +49,6 @@ const Navbar = () => {
         }}
       >
         <Toolbar disableGutters sx={{ justifyContent: "space-between" }}>
-          {/* Logo */}
           <Typography
             variant="h6"
             sx={{
@@ -57,30 +61,33 @@ const Navbar = () => {
             Education Center.
           </Typography>
 
-          {/* Links (desktop) */}
           <Box sx={{ display: { xs: "none", md: "flex" }, gap: 3 }}>
             {links.map((link, idx) => (
               <Button
                 key={idx}
+                component={Link} 
+                to={link.path}
                 sx={{
                   color: "white",
-                  fontWeight: link === "Homepage" ? "bold" : "normal",
+                  fontWeight: link.name === "Homepage" ? "bold" : "normal",
                   backgroundColor:
-                    link === "Homepage" ? "#00a859" : "transparent",
+                    link.name === "Homepage" ? "#00a859" : "transparent",
                   borderRadius: "6px",
                   px: 2,
                   "&:hover": {
                     backgroundColor:
-                      link === "Homepage"
+                      link.name === "Homepage"
                         ? "#00a859"
                         : "rgba(255,255,255,0.1)",
                   },
                 }}
               >
-                {link.toUpperCase()}
+                {link.name.toUpperCase()}
               </Button>
             ))}
             <Button
+              component={Link}
+              to="/login"
               sx={{
                 backgroundColor: "#00a859",
                 color: "white",
@@ -95,7 +102,6 @@ const Navbar = () => {
             </Button>
           </Box>
 
-          {/* Hamburger (mobile) */}
           <IconButton
             onClick={toggleDrawer(true)}
             sx={{ display: { xs: "block", md: "none" }, color: "white" }}
@@ -105,7 +111,6 @@ const Navbar = () => {
         </Toolbar>
       </AppBar>
 
-      {/* Drawer for mobile */}
       <Drawer anchor="right" open={open} onClose={toggleDrawer(false)}>
         <Box
           sx={{ width: 250, p: 2, bgcolor: "#222", height: "100%" }}
@@ -113,15 +118,15 @@ const Navbar = () => {
           onClick={toggleDrawer(false)}
         >
           <List>
-            {links.map((text, index) => (
-              <ListItem button key={index}>
+            {links.map((link, index) => (
+              <ListItem button component={Link} to={link.path} key={index}>
                 <ListItemText
-                  primary={text}
+                  primary={link.name}
                   primaryTypographyProps={{ color: "white" }}
                 />
               </ListItem>
             ))}
-            <ListItem button>
+            <ListItem button component={Link} to="/login">
               <ListItemText
                 primary="LOGIN"
                 primaryTypographyProps={{
