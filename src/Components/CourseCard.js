@@ -20,7 +20,7 @@ const CourseCard = ({ image, title, teacher, price, details }) => {
         },
       }}
     >
-      {/* صورة الكورس */}
+      
       <CardMedia
         component="img"
         height="180"
@@ -29,7 +29,7 @@ const CourseCard = ({ image, title, teacher, price, details }) => {
         sx={{ objectFit: "cover" }}
       />
 
-      {/* التفاصيل الأساسية */}
+     
       <CardContent>
         <Typography
           gutterBottom
@@ -69,7 +69,7 @@ const CourseCard = ({ image, title, teacher, price, details }) => {
         </Box>
       </CardContent>
 
-      {/* Popup يظهر عند hover */}
+      
       <Box
         className="popup"
         sx={{
