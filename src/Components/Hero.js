@@ -13,7 +13,7 @@ const slides = [
     bg: "/src/assets/images/istockphoto-484715057-612x612.jpg",
   },
   {
-    img: "/assets/images/download (2).jfif",
+    img: "/src/assets/images/download (2).jfif",
     title: "Learn Anytime, Anywhere",
     subtitle: "Flexible learning designed for you.",
     bg: "/src/assets/images/images.jfif",

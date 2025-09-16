@@ -11,6 +11,9 @@ import FeaturesSection from "../Components/FeaturesSection";
 import  VideoSection from "../Components/VideoTraining";
 import TestimonialSection from "../Components/TestimonialSection";
 import Footer from "../Components/Footer";
+import ScrollToTop from "../Components/ScrollToTop";
+import SideIcons from "../Components/SideIcons";
+
 
 export default function Home() {
   const nav = useNavigate();
@@ -48,12 +51,15 @@ export default function Home() {
 
     </Box> */}
     <Navbar />
+    <SideIcons/>
     <Hero/>
     <FeaturesSection/>
     <CoursesSection/>
     < VideoSection/>
     <TestimonialSection/>
     <Footer/>
+    <ScrollToTop/>
+    
     </>
     
   
