@@ -7,6 +7,29 @@
     <title>E-Learning</title>
   </head>
   <body>
+    <script>
+      // Course records store image paths like /src/assets/images/x.jfif, which only
+      // resolve on the dev server. Rebase them onto wherever the app is deployed.
+      (function () {
+        function appBase() {
+          var tag = document.querySelector('script[src*="/assets/"]');
+          var src = tag ? tag.getAttribute("src") : "/";
+          return src.replace(/assets\/.*$/, "");
+        }
+        document.addEventListener(
+          "error",
+          function (e) {
+            var img = e.target;
+            if (!img || img.tagName !== "IMG" || img.dataset.rebased) return;
+            if (img.getAttribute("src") && img.getAttribute("src").indexOf("/src/assets/") === 0) {
+              img.dataset.rebased = "1";
+              img.src = appBase() + img.getAttribute("src").slice(1);
+            }
+          },
+          true
+        );
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.js"></script>
   </body>

@@ -26,6 +26,7 @@ jobs:
       - run: npm ci
       - run: npx vite build --base=/project-react-elearning/
       - run: cp dist/index.html dist/404.html
+      - run: mkdir -p dist/src && cp -r src/assets dist/src/assets
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
